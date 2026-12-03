@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Air Strings (Chrome)",
+      "url": "http://localhost:8000",
+      "webRoot": "${workspaceFolder}\\web",
+      "userDataDir": "${env:LOCALAPPDATA}\\AirStringsVSCodeChrome"
+    }
+  ]
+}

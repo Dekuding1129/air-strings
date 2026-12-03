@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# App output
+drawings/
+run-out.log
+run-error.log
+crash.log
+
+# VS Code
+.vscode/*.log
+.vscode/chrome-profile/
+
+# OS
+.DS_Store
+Thumbs.db

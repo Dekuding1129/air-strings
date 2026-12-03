@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060a" />
+  <title>Air Strings</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2364f0ff'/%3E%3Cstop offset='1' stop-color='%23ff5ce1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="stage">
+    <video id="camera" playsinline muted></video>
+    <canvas id="scene"></canvas>
+    <div id="vignette"></div>
+
+    <div class="hud">
+      <div class="hud-top">
+        <div id="status" class="status">
+          <span class="dot"></span>
+          <span id="statusText">pinch both hands to place a string</span>
+        </div>
+        <div id="stats" class="stats">strings 0 · 0 fps</div>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <div class="hud-bottom">
+        <div class="keys">
+          <span><b>c</b> clear</span>
+          <span><b>u</b> undo</span>
+          <span><b>[ ]</b> volume</span>
+          <span><b>m</b> mute</span>
+        </div>
+      </div>
+
+      <div id="muted" class="badge hidden">MUTED</div>
+      <select id="cameraPicker" class="camera-picker hidden" aria-label="Camera"></select>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="card">
+        <p class="eyebrow">Webcam instrument</p>
+        <h1>Air Strings</h1>
+        <p class="tagline">
+          Pinch both hands to stretch a string of light. Stretch to choose the
+          note, release to leave it floating, then strum the air.
+        </p>
+        <ol class="steps">
+          <li>Pinch thumb + index on <em>both</em> hands and stretch</li>
+          <li>Release to place the string where it is</li>
+          <li>Sweep an open hand through it to pluck</li>
+        </ol>
+        <button id="start" type="button">Enable camera &amp; sound</button>
+        <p id="error" class="error" role="alert"></p>
+        <p class="note">
+          Needs camera permission. Works best in Chrome or Edge, served from
+          <code>localhost</code> or https.
+        </p>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <span class="spinner"></span>
+      <span id="loadingText">Loading hand tracking…</span>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
