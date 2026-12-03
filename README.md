@@ -5,6 +5,9 @@ Build an invisible harp in the air. Pinch the thumb and index finger of
 note, then release. The string **stays where you left it**, and sweeping an
 open hand through it plucks that note. Place several strings and strum them.
 
+**Live demo:** <https://dekuding1129.github.io/air-strings/> — open it in
+Chrome/Edge and allow the camera.
+
 Built with Python, OpenCV, MediaPipe's Hand Landmarker (two hands) and
 `sounddevice` for the synth.
 
