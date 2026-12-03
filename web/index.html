@@ -40,24 +40,47 @@
     </div>
 
     <div id="overlay" class="overlay">
-      <div class="card">
-        <p class="eyebrow">Webcam instrument</p>
-        <h1>Air Strings</h1>
-        <p class="tagline">
-          Pinch both hands to stretch a string of light. Stretch to choose the
-          note, release to leave it floating, then strum the air.
-        </p>
-        <ol class="steps">
-          <li>Pinch thumb + index on <em>both</em> hands and stretch</li>
-          <li>Release to place the string where it is</li>
-          <li>Sweep an open hand through it to pluck</li>
-        </ol>
-        <button id="start" type="button">Enable camera &amp; sound</button>
-        <p id="error" class="error" role="alert"></p>
-        <p class="note">
-          Needs camera permission. Works best in Chrome or Edge, served from
-          <code>localhost</code> or https.
-        </p>
+      <div class="intro">
+        <header class="intro-top">
+          <span class="mark"><span class="mark-dot"></span>Air Strings</span>
+          <span class="mark-sub">Webcam instrument</span>
+        </header>
+
+        <div class="intro-main">
+          <div class="intro-copy">
+            <p class="eyebrow">Play the air</p>
+            <h1>Air <em>Strings</em></h1>
+            <p class="tagline">
+              Pinch both hands to stretch a string of light. Stretch to choose
+              the note, release to leave it floating, then strum the air.
+            </p>
+            <button id="start" type="button">
+              Enable camera &amp; sound <span aria-hidden="true">→</span>
+            </button>
+            <p id="error" class="error" role="alert"></p>
+            <p class="note">
+              Camera permission required · Chrome or Edge · localhost or https
+            </p>
+          </div>
+
+          <aside class="intro-meta">
+            <ol class="steps">
+              <li><span>01</span>Pinch thumb + index on both hands</li>
+              <li><span>02</span>Release to place the string</li>
+              <li><span>03</span>Sweep an open hand to pluck</li>
+            </ol>
+            <dl class="specs">
+              <div><dt>Scale</dt><dd>C major pentatonic</dd></div>
+              <div><dt>Range</dt><dd>C3 — C6</dd></div>
+              <div><dt>Voices</dt><dd>8 plucks + sustain</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <footer class="intro-footer">
+          <span>Built with MediaPipe &amp; Web Audio</span>
+          <span>Two hands · 21 points</span>
+        </footer>
       </div>
     </div>
 
