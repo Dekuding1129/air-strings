@@ -57,6 +57,7 @@ const statusText = document.getElementById("statusText");
 const statsEl = document.getElementById("stats");
 const toastEl = document.getElementById("toast");
 const mutedEl = document.getElementById("muted");
+const audioEl = document.getElementById("audio");
 const cameraPicker = document.getElementById("cameraPicker");
 
 // --- Audio ------------------------------------------------------------------
@@ -74,7 +75,13 @@ class Synth {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) throw new Error("Web Audio is not supported");
     this.ctx = new AudioContextClass({ latencyHint: "interactive" });
-    await this.ctx.resume();
+    // Browsers can keep this suspended until a real gesture. Try now, and
+    // retry from the global pointer/key listener if it stays asleep.
+    try {
+      await this.ctx.resume();
+    } catch (_) {
+      /* unlocked on the next tap or key press */
+    }
 
     const limiter = this.ctx.createDynamicsCompressor();
     limiter.threshold.value = -14;
@@ -100,6 +107,13 @@ class Synth {
       osc.connect(gain).connect(this.liveGain);
       osc.start();
       this.liveOscillators.push({ osc, multiple });
+    }
+    this.enabled = true;
+  }
+
+  resume() {
+    if (this.ctx && this.ctx.state !== "running") {
+      this.ctx.resume().catch(() => {});
     }
   }
 
@@ -246,6 +260,12 @@ const state = {
 };
 
 const synth = new Synth();
+
+function unlockAudio() {
+  synth.resume();
+}
+window.addEventListener("pointerdown", unlockAudio);
+window.addEventListener("keydown", unlockAudio);
 
 let landmarker = null;
 let running = false;
@@ -641,6 +661,13 @@ function updateHud(now) {
   statusEl.classList.toggle("playing", state.bothPinching);
   mutedEl.classList.toggle("hidden", !state.muted);
 
+  const audioOff =
+    !synth.enabled || !synth.ctx || synth.ctx.state !== "running";
+  audioEl.classList.toggle("hidden", !audioOff);
+  if (audioOff) {
+    audioEl.textContent = synth.enabled ? "SOUND OFF — CLICK" : "NO AUDIO";
+  }
+
   if (now - lastStatsAt > 250) {
     lastStatsAt = now;
     const text = `strings ${state.strings.length} · ${Math.round(fps)} fps`;
@@ -861,6 +888,12 @@ startButton.addEventListener("click", async () => {
   errorEl.textContent = "";
   loadingEl.classList.remove("hidden");
 
+  // Create/resume the AudioContext inside the click gesture, before the
+  // camera permission wait can use up the browser's transient activation.
+  const audioReady = synth.init().catch((err) => {
+    console.warn("Audio unavailable", err);
+  });
+
   try {
     loadingText.textContent = "Requesting camera…";
     await startCamera();
@@ -870,11 +903,7 @@ startButton.addEventListener("click", async () => {
     fitStage();
 
     loadingText.textContent = "Starting audio…";
-    try {
-      await synth.init();
-    } catch (err) {
-      console.warn("Audio unavailable", err);
-    }
+    await audioReady;
 
     loadingText.textContent = "Loading hand tracking…";
     landmarker = await createLandmarker();
@@ -887,11 +916,15 @@ startButton.addEventListener("click", async () => {
     lastFrameTime = performance.now();
     requestAnimationFrame(tick);
     await refreshCameraPicker();
-    toast(
-      frameIsBlack()
-        ? "camera is dark — choose another camera"
-        : "pinch both hands to begin",
-    );
+    if (synth.ctx && synth.ctx.state !== "running") {
+      toast("click anywhere to enable sound");
+    } else {
+      toast(
+        frameIsBlack()
+          ? "camera is dark — choose another camera"
+          : "pinch both hands to begin",
+      );
+    }
   } catch (err) {
     console.error(err);
     loadingEl.classList.add("hidden");
@@ -948,5 +981,12 @@ cameraPicker.addEventListener("change", async () => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) synth.release();
+  if (document.hidden) {
+    synth.release();
+  } else {
+    synth.resume();
+  }
 });
+
+// Debug handle (also handy for checking the audio graph from DevTools).
+window.airStrings = { state, synth };

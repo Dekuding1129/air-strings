@@ -185,6 +185,10 @@ body {
   transition: opacity 200ms ease;
 }
 
+.badge.audio {
+  top: clamp(92px, 10.2vw, 126px);
+}
+
 .hidden {
   opacity: 0 !important;
   pointer-events: none !important;
